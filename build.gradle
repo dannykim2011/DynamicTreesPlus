@@ -12,7 +12,6 @@ version = mod_version
 group = mod_group_id
 
 repositories {
-    maven { url = 'https://maven.neoforged.net/releases/' }
     maven {
         name = 'CurseMaven'
         url = 'https://cursemaven.com'
@@ -20,15 +19,6 @@ repositories {
             includeGroup 'curse.maven'
         }
     }
-    maven { url = 'https://harleyoconnor.com/maven' }
-    maven {
-        name = 'Modrinth'
-        url = 'https://api.modrinth.com/maven'
-        content {
-            includeGroup 'maven.modrinth'
-        }
-    }
-    mavenCentral()
 }
 
 base {
@@ -89,7 +79,7 @@ neoForge {
 }
 
 dependencies {
-    implementation "com.dtteam.dynamictrees:dynamictrees-neoforge-${minecraft_version}:${dynamic_trees_version}"
+    implementation "curse.maven:dynamictrees-252818:${dynamic_trees_file_id}"
 }
 
 tasks.withType(JavaCompile).configureEach {
